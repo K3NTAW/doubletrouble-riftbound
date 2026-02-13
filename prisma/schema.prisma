@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Vote {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  /// Optional: fingerprint to prevent duplicate votes from same browser
+  fingerprint String?
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String   @default("Anonymous")
+  message   String
+  createdAt DateTime @default(now())
+}
